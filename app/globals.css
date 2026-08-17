@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-deck text-white antialiased;
+  }
+
+  /* Global page scrollbar — dark glass, violet glow */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(167, 139, 250, 0.45) rgba(255, 255, 255, 0.04);
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 100px;
+    margin: 4px 0;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      rgba(167, 139, 250, 0.55) 0%,
+      rgba(34, 211, 238, 0.45) 50%,
+      rgba(167, 139, 250, 0.55) 100%
+    );
+    background-size: 100% 200%;
+    border-radius: 100px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    animation: scrollbar-glow 4s ease infinite;
+    transition: background 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(
+      180deg,
+      rgba(167, 139, 250, 0.85) 0%,
+      rgba(34, 211, 238, 0.75) 50%,
+      rgba(167, 139, 250, 0.85) 100%
+    );
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.45);
+  }
+
+  *::-webkit-scrollbar-thumb:active {
+    background: linear-gradient(
+      180deg,
+      rgba(129, 140, 248, 0.95) 0%,
+      rgba(45, 212, 191, 0.85) 100%
+    );
+    box-shadow: 0 0 16px rgba(34, 211, 238, 0.5);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-button {
+    display: none;
+    height: 0;
+    width: 0;
+  }
+}
+
+@layer utilities {
+  /* Subtle HUD grid texture overlay */
+  .hud-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Animated gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #a78bfa 0%, #22d3ee 50%, #a78bfa 100%);
+    background-size: 200% auto;
+    animation: gradient-shift 6s ease infinite;
+  }
+
+  /* Glass card base */
+  .glass-card {
+    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  /* Glowing CTA border animation */
+  .cta-glow {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .cta-glow::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      135deg,
+      #a78bfa,
+      #22d3ee,
+      #fbbf24,
+      #a78bfa
+    );
+    background-size: 300% 300%;
+    animation: gradient-shift 4s ease infinite;
+    z-index: -1;
+    opacity: 0.7;
+  }
+
+  .cta-glow::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    border-radius: inherit;
+    background: #08090d;
+    z-index: -1;
+  }
+
+  /* Premium scrollable panels — slightly wider thumb + glass track */
+  .custom-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(167, 139, 250, 0.5) rgba(255, 255, 255, 0.05);
+  }
+
+  .custom-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 100px;
+    margin: 6px 2px;
+    backdrop-filter: blur(8px);
+  }
+
+  .custom-scroll::-webkit-scrollbar-thumb {
+    background: linear-gradient(
+      180deg,
+      #a78bfa 0%,
+      #22d3ee 50%,
+      #a78bfa 100%
+    );
+    background-size: 100% 300%;
+    border-radius: 100px;
+    opacity: 0.7;
+    animation: scrollbar-glow 3s ease infinite;
+    transition: opacity 0.2s ease, box-shadow 0.2s ease, min-height 0.15s ease;
+  }
+
+  .custom-scroll::-webkit-scrollbar-thumb:hover {
+    opacity: 1;
+    box-shadow:
+      0 0 8px rgba(167, 139, 250, 0.6),
+      0 0 16px rgba(34, 211, 238, 0.25);
+  }
+
+  .custom-scroll::-webkit-scrollbar-button {
+    display: none;
+  }
+}
+
+@keyframes scrollbar-glow {
+  0%, 100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 0% 100%;
+  }
+}
